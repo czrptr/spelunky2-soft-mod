@@ -17,6 +17,12 @@ local GHOST_TIME <const> = {
   MAX = 10,
 }
 
+local DISCOUNT <const> = {
+  DEFAULT = 10,
+  MIN = 0,
+  MAX = 100,
+}
+
 local STARTING_HEALTH <const> = {
   DEFAULT = 1,
   MIN = 0,
@@ -64,9 +70,23 @@ local function on_level()
   set_ghost_spawn_times(
     TIME_LIMIT --[[@as integer]],
     9000 --[[this arg doesn't do anything]])
+
+  for _, item_id in ipairs(get_entities_by(0, MASK.ITEM, LAYER.BOTH)) do
+    local item = get_entity(item_id) --[[@as Movable]]
+    if test_flag(item.flags, ENT_FLAG.SHOP_ITEM) then
+      item.price = math.floor(item.price * (1.0 - options.discount / 100.0))
+    end
+  end
 end
 
 -- ==============================================================================
+
+register_option_float(
+  "discount",
+  "Percentage discount on all shop items",
+  DISCOUNT.DEFAULT,
+  DISCOUNT.MIN,
+  DISCOUNT.MAX)
 
 register_option_float(
   "ghost_time_limit",

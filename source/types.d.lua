@@ -1,6 +1,7 @@
 ---@meta
 
 ---@class Options
+---@field discount number
 ---@field ghost_time_limit number
 ---@field starting_health integer
 ---@field starting_bombs integer
