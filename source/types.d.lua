@@ -2,6 +2,8 @@
 
 ---@class Options
 ---@field ghost_time_limit number
+---@field starting_bombs integer
+---@field starting_ropes integer
 
 ---@type Options | any
 options = nil

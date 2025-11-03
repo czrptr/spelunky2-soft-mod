@@ -17,6 +17,18 @@ local GHOST_TIME <const> = {
   MAX = 10,
 }
 
+local STARTING_BOMBS <const> = {
+  DEFAULT = 1,
+  MIN = 0,
+  MAX = 99,
+}
+
+local STARTING_ROPES <const> = {
+  DEFAULT = 1,
+  MIN = 0,
+  MAX = 99,
+}
+
 -- ==============================================================================
 
 ---@param save_context SaveContext
@@ -29,6 +41,13 @@ local function load_options(load_context)
   local options_str = load_context:load()
   if options_str ~= '' then
     options = json.decode(options_str)
+  end
+end
+
+local function on_start()
+  for _, player in ipairs(get_local_players()) do
+    player.inventory.bombs = player.inventory.bombs + options.starting_bombs
+    player.inventory.ropes = player.inventory.ropes + options.starting_ropes
   end
 end
 
@@ -49,7 +68,22 @@ register_option_float(
   GHOST_TIME.MIN,
   GHOST_TIME.MAX)
 
+register_option_int(
+  "starting_bombs",
+  "Number of additional bombs each player starts with",
+  STARTING_BOMBS.DEFAULT,
+  STARTING_BOMBS.MIN,
+  STARTING_BOMBS.MAX)
+
+register_option_int(
+  "starting_ropes",
+  "Number of additional ropes each player starts with",
+  STARTING_ROPES.DEFAULT,
+  STARTING_ROPES.MIN,
+  STARTING_ROPES.MAX)
+
 set_callback(save_options, ON.SAVE)
 set_callback(load_options, ON.LOAD)
 
-set_callback(on_level, ON.LEVEL);
+set_callback(on_start, ON.START)
+set_callback(on_level, ON.LEVEL)
