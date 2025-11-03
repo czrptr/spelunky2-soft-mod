@@ -1,7 +1,7 @@
 ---@meta
 
 ---@class Options
----@field ghost_time_limit integer
+---@field ghost_time_limit number
 
 ---@type Options | any
 options = nil
