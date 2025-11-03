@@ -1,7 +1,7 @@
 ![Stop Icon](./icon.png)
 # Spelunky 2 - Soft
 
-The "Soft" mod makes Spelunky 2 a little kinder without removing its challenge. It gives players extra starting resources, longer time before the ghost appears, and optional shop discounts.
+The "Soft" mod gives players extra starting resources, longer time before the ghost appears, and shop discounts.
 
 ## Features
 - Starting bonuses:
