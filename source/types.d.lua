@@ -2,6 +2,7 @@
 
 ---@class Options
 ---@field ghost_time_limit number
+---@field starting_health integer
 ---@field starting_bombs integer
 ---@field starting_ropes integer
 

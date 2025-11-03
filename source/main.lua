@@ -17,6 +17,12 @@ local GHOST_TIME <const> = {
   MAX = 10,
 }
 
+local STARTING_HEALTH <const> = {
+  DEFAULT = 1,
+  MIN = 0,
+  MAX = 99,
+}
+
 local STARTING_BOMBS <const> = {
   DEFAULT = 1,
   MIN = 0,
@@ -46,6 +52,7 @@ end
 
 local function on_start()
   for _, player in ipairs(get_local_players()) do
+    player.health = player.health + options.starting_health
     player.inventory.bombs = player.inventory.bombs + options.starting_bombs
     player.inventory.ropes = player.inventory.ropes + options.starting_ropes
   end
@@ -67,6 +74,13 @@ register_option_float(
   GHOST_TIME.DEFAULT,
   GHOST_TIME.MIN,
   GHOST_TIME.MAX)
+
+register_option_int(
+  "starting_health",
+  "Number of additional hit points each player starts with",
+  STARTING_HEALTH.DEFAULT,
+  STARTING_HEALTH.MIN,
+  STARTING_HEALTH.MAX)
 
 register_option_int(
   "starting_bombs",
