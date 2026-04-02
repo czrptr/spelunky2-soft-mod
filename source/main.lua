@@ -1,7 +1,7 @@
 -- SOFT MOD
 meta = {
   name = "Soft",
-  version = "1.0",
+  version = "1.1",
   description = "A gentler Spelunky experience",
   author = "Quasar",
 }

@@ -1,7 +1,7 @@
 ![Stop Icon](./icon.png)
 # Spelunky 2 - Soft
 
-The "Soft" mod gives players extra starting resources, longer time before the ghost appears, and shop discounts.
+The "Soft" mod gives players extra resources.
 
 ## Features
 - Starting bonuses:
@@ -10,8 +10,13 @@ The "Soft" mod gives players extra starting resources, longer time before the gh
   - Extra ropes (default: 1)
 - Ghost time limit (default: 4 minutes)
 - Global shop discounts (default: 10%)
+- The kapala will spawn once for each player
 
 ## Changelog
+
+### 1.1
+- **Added:**
+  - Configurable option for one kapala per player
 
 ### 1.0
 - **Added:**
