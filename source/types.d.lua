@@ -6,6 +6,7 @@
 ---@field starting_health integer
 ---@field starting_bombs integer
 ---@field starting_ropes integer
+---@field per_player_kapala boolean
 
 ---@type Options | any
 options = nil

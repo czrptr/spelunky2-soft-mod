@@ -41,6 +41,11 @@ local STARTING_ROPES <const> = {
   MAX = 99,
 }
 
+local PER_PLAYER_KAPALA_DEFAULT <const> = true
+
+---@type integer
+local kapalas_left_to_be_spawned = 0
+
 -- ==============================================================================
 
 ---@param save_context SaveContext
@@ -57,7 +62,9 @@ local function load_options(load_context)
 end
 
 local function on_start()
-  for _, player in ipairs(get_local_players()) do
+  local players = get_local_players()
+  kapalas_left_to_be_spawned = #players - 1 -- the first one is handled by the game
+  for _, player in ipairs(players) do
     player.health = player.health + options.starting_health
     player.inventory.bombs = player.inventory.bombs + options.starting_bombs
     player.inventory.ropes = player.inventory.ropes + options.starting_ropes
@@ -76,6 +83,23 @@ local function on_level()
     if test_flag(item.flags, ENT_FLAG.SHOP_ITEM) then
       item.price = math.floor(item.price * (1.0 - options.discount / 100.0))
     end
+  end
+end
+
+---@param entity Entity
+local function on_spawn(entity)
+  if entity.type.id ~= ENT_TYPE.ITEM_PICKUP_ROYALJELLY
+      or not options.per_player_kapala
+      or kapalas_left_to_be_spawned <= 0 then
+    return
+  end
+
+  local x, y, l, distance = entity.abs_x, entity.abs_y, entity.layer, 1.5
+  local entities_underneath = get_entities_at(ENT_TYPE.FLOOR_ALTAR, 0, x, y, l, distance)
+  if #entities_underneath > 0 then
+    kapalas_left_to_be_spawned = kapalas_left_to_be_spawned - 1
+    spawn_entity(ENT_TYPE.ITEM_PICKUP_KAPALA, x, y, l, 0, 0)
+    entity:destroy()
   end
 end
 
@@ -116,8 +140,15 @@ register_option_int(
   STARTING_ROPES.MIN,
   STARTING_ROPES.MAX)
 
+register_option_bool(
+  "per_player_kapala",
+  "The Kapala will spawn once for each player",
+  PER_PLAYER_KAPALA_DEFAULT)
+
 set_callback(save_options, ON.SAVE)
 set_callback(load_options, ON.LOAD)
 
 set_callback(on_start, ON.START)
 set_callback(on_level, ON.LEVEL)
+
+set_post_entity_spawn(on_spawn, SPAWN_TYPE.ANY, MASK.ANY)
